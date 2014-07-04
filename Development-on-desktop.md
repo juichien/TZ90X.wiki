@@ -18,6 +18,11 @@
 1. Launch qvfb -width 768 -height 1024
 1. run TzuchiDonationBook2 -qws
 
+#Libraries4fullQt
+    apt-get install libx11-xcb-dev libxcb-xtest0-dev libxext-dev libglib2.0-dev libsm-dev libxv-dev
+    libxinerama-dev libxcursor-dev libxrandr-dev libxi-dev libfontconfig1-dev libssl-dev libasound2-dev 
+    libao-dev libaudio-dev libcups2-dev libgstreamer0.10-dev libgstreamermm-0.10-dev libdbus-1-dev 
+    libpulse-dev libgles2-mesa-dev libopenvg1-mesa-dev libicu-dev libjpeg8-dev libpng12-dev libxtst-dev
 
 # Create Workspace
 Below is a script to create a workspace for TZ-90X:
