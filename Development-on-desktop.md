@@ -47,11 +47,12 @@ Load the TzuchiRegistration project into Qt Creator and launch it to complete th
 The key (got from server) is stored in `~/asusebook/bookstore/key.txt`
 
 # Tzuchi Donation
-What are the pre-steps before running TzuchiDonationBook2
+Pre-steps before running TzuchiDonationBook2:
+
 1. registration
-1. setup uat-ebook.tzuchi.net url
+1. setup `uat-ebook.tzuchi.net` url
 1. fake thru smartcard
 1. load fake data
  1. first thing first, run cmake version with fd (fake data) and this will generate a whole set of data, copy this from TzuchiDonationBook2 to TzuchiDonationBook
- 2.2 open qt-creator and open project TzuchiDonationBook2, also need to add system package libssl to compile.
- 2.3 run and see?? why do we need data in TzuchiDonationBook folder, aren’t we running TzuchiDonationBook2?
+ 2. open qt-creator and open project TzuchiDonationBook2, also need to add system package libssl to compile.
+ 3. run and see?? why do we need data in TzuchiDonationBook folder, aren’t we running TzuchiDonationBook2?
