@@ -37,8 +37,8 @@ Below is a script to create a workspace for TZ-90X:
     mkdir -p /tmp/storage/Internal/import
     cp -r sample-workspace/* /tmp/storage
 
-(Note: change "roland" to your account, otherwise you cannot write the worksapce)
-(Note: you can put your sample books and other files in sample-workspace)
+* change "roland" to your account, otherwise you cannot write the worksapce
+* you can put your sample books and other files in sample-workspace
 
 
 # Tzuchi Host
