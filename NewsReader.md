@@ -8,4 +8,5 @@
 #interactive
 * homepage call loadHomePageChannels in the global.cpp to get news to show.
 * Eeeserver communicate with NewsReader by using QCopChannel("NewsReader") in the rsslisting.cpp.
- * "update" means download news and "open" means open the lastest news of a specific channel.
+ * "update" means download news.
+ * "open" means open the lastest news of a specific channel.
