@@ -4,6 +4,7 @@
 * index.txt and newstoday.txt the save basic information of channels.
 * UnreadCount.txt only use in TZ-900
 * *.xml record news of each channels.
+
 #interactive
 * homepage call loadHomePageChannels in the global.cpp to get news to show.
 * Eeeserver communicate with NewsReader by using QCopChannel("NewsReader") in the rsslisting.cpp.
