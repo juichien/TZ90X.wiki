@@ -4,3 +4,4 @@
 
 #book metadata & cover
 * Create by eeeparser
+* Cover path /media/storage/Internal/cover
