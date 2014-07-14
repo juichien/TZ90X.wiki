@@ -1,1 +1,6 @@
-test
+#import tag
+* File path /media/storage/Internal/book/_tagRecord
+* It's created by browser3
+
+#book metadata & cover
+* Create by eeeparser
