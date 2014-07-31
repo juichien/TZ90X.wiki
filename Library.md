@@ -11,3 +11,5 @@
  * Bad:increase the complex of the program.
 
 #create cover
+use method 2
+![](http://i.imgur.com/UaPUEwm.png)
