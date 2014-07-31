@@ -5,7 +5,6 @@
 #book metadata & cover
 * Create by eeeparser
 * Cover path /media/storage/Internal/cover
-* parse flow
-* * aaa
-
+* parse flow(two parse)
+ * At first time, library only parse books that exists in our database, at second time , library send books that don't exists in our database to eeeparser to get metadata.
 #create cover
