@@ -63,11 +63,11 @@ To check whether file is damaged or not. "checksum.md5" file is generated when p
           Exec=LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$PWD/tts $PWD/TzuchiDonationBook/TzuchiDonationBook2
     
   1. Save the file in 'src/apps' folder
-  1. Modify 'src/CMakeList.txt' and append this desktop file in this files list of "INSTALL" command.
+  1. Modify 'src/CMakeList.txt' and append this desktop file in this files list of "INSTALL" command. The desktop file will install in the '/usr/local/asus/bin/eeebook/res/application' folder.
 
 1. Add launch button in application tab of homepage
   1. Launch button icon file
-    * Path: src/eeebook/res/home
+    * Path: src/eeebook/res/home (Install path '/usr/local/asus/bin/eeebook/res/home')
     * Size: 100 x 100
     * Transparent background PNG image
   1. Modify src/eeebook/home/applicationtable.cpp
@@ -78,3 +78,5 @@ To check whether file is damaged or not. "checksum.md5" file is generated when p
     * Tranditional Chinese: src/eeebook/res/home/homepage_zh_TW.ts
     * Simple Chinese: src/eeebook/res/home/homepage_zh_CN.ts
     * English: src/eeebook/res/home/homepage_en_US.ts
+
+   
