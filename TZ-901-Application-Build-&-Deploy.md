@@ -1,4 +1,17 @@
 # Toolchain
+1. Download and extract tz-toolchain.tar.zip. Create link to tool chain path.
+    
+        $sudo ln ${extract_folder}/4.2.2-eabi /usr/local/arm/4.2.2-eabi
+    
+1. Download cmake.sh and TZ-devshell files and save in the build folder. Modify src path in cmake.sh file.
+    
+        cmake -Wno-dev ${DEFINE} -D _CMAKE_TOOLCHAIN_PREFIX=arm-unknown-linux-gnueabi- ../../src
+    
+1. Build source code
+    
+        $./cmake.sh
+        $make
+        $make install
 
 # Firmware Package
 ## File Usage
@@ -36,3 +49,32 @@ To check whether file is damaged or not. "checksum.md5" file is generated when p
 
 
 # App Panel
+1. Create desktop file 
+  1. Naming rule
+    * Base name: should be the application binary file name
+    * Suffix name: .desktop
+    * Example: for application binary 'TzuchiDonationBook2', the desktop file name is 'TzuchiDonationBook2.desktop'
+  1. File content:
+    
+          [Desktop Entry]
+          GenericName=New Donation Book
+          GenericName[zh_CN]=新劝募本
+          GenericName[zh_TW]=新勸募本
+          Exec=LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$PWD/tts $PWD/TzuchiDonationBook/TzuchiDonationBook2
+    
+  1. Save the file in 'src/apps' folder
+  1. Modify 'src/CMakeList.txt' and append this desktop file in this files list of "INSTALL" command.
+
+1. Add launch button in application tab of homepage
+  1. Launch button icon file
+    * Path: src/eeebook/res/home
+    * Size: 100 x 100
+    * Transparent background PNG image
+  1. Modify src/eeebook/home/applicationtable.cpp
+    * Append application binary name in 'slPNames' variables, the icon file name in 'slIcons' and display name in 'slLabels'.
+    * The append order is the display order in application tabsheet in homepage.
+  1. Modify language translation files
+    * Section: <name>ApplicationTable</name>
+    * Tranditional Chinese: src/eeebook/res/home/homepage_zh_TW.ts
+    * Simple Chinese: src/eeebook/res/home/homepage_zh_CN.ts
+    * English: src/eeebook/res/home/homepage_en_US.ts
