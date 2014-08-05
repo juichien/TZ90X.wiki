@@ -65,14 +65,14 @@ To check whether file is damaged or not. "checksum.md5" file is generated when p
   1. Save the file in 'src/apps' folder
   1. Modify 'src/CMakeList.txt' and append this desktop file in this files list of "INSTALL" command. The desktop file will install in the '/usr/local/asus/bin/eeebook/res/application' folder.
 
-1. Add launch button in application tab of homepage
+1. Add launch button in application panel
   1. Launch button icon file
     * Path: src/eeebook/res/home (Install path '/usr/local/asus/bin/eeebook/res/home')
     * Size: 100 x 100
     * Transparent background PNG image
   1. Modify src/eeebook/home/applicationtable.cpp
     * Append application binary name in 'slPNames' variables, the icon file name in 'slIcons' and display name in 'slLabels'.
-    * The append order is the display order in application tabsheet in homepage.
+    * The append order is the display order in application panel.
   1. Modify language translation files
     * Section: <name>ApplicationTable</name>
     * Tranditional Chinese: src/eeebook/res/home/homepage_zh_TW.ts
