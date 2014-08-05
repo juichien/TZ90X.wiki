@@ -1,9 +1,9 @@
 # Toolchain
-1. Download and extract tz-toolchain.tar.zip. Create link to tool chain path.
+1. Extract the tool chain file. Create link to tool chain path.
     
         $sudo ln ${extract_folder}/4.2.2-eabi /usr/local/arm/4.2.2-eabi
     
-1. Download cmake.sh and TZ-devshell files and save in the build folder. Modify src path in cmake.sh file.
+1. Copy cmake.sh and TZ-devshell files and save in the build folder. Modify src path in cmake.sh file.
     
         cmake -Wno-dev ${DEFINE} -D _CMAKE_TOOLCHAIN_PREFIX=arm-unknown-linux-gnueabi- ../../src
     
