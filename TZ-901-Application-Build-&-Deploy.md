@@ -43,6 +43,8 @@ File/Directory List
 * upfw_post_script.sh - firmware update script
 * zImage - kernel image
 
+* rootfs[5-9].tar.gz are reserved for Tzuchi.
+
 ## MD5 Checksum
 To check whether file is damaged or not. "checksum.md5" file is generated when packing a release patch and verified when firmware updating. 
 * linux command: md5sum * > checksum.md5
