@@ -16,7 +16,7 @@
 * GUID example: 8a81958b3e75ddfb013e829ede10213a
 * lastupdate argument in all_forum & one_forum is optional
 
-### list of fields in add_message
+### list of fields in add_message:
     formPost->addField("forumId", g_TzuchiFeeds.currentChannel().uuid);
     formPost->addField("title", f->title());
     formPost->addField("message", f->message());
