@@ -53,5 +53,39 @@
 
 # donation book related
 ## download
+    /EeeBook/DownloadServlet
+    ?rfidsn=[rfidUid]
+    &encryptStr=
+    &MyAction=DownloadFile
+    &ldap=
+
+    /EeeBook/DownloadServlet
+    ?sn=[smartcardSerial]
+    &encryptStr=
+    &MyAction=DownloadFile
+    &ldap=
+## download complete
+    /EeeBook/DownloadServlet
+    ?rfidsn=[rfidUid]
+    &encryptStr=
+    &MyAction=DownloadComplete
+
+    /EeeBook/DownloadServlet
+    ?sn=[smartcardSerial]
+    &encryptStr=
+    &MyAction=DownloadComplete
 ## upload
-## enable/disable
+    /EeeBook/UploadServlet
+    field: "sn", [smartcardSerial]
+    field: "random"
+    [fileToUpload as octet-stream]
+## enable/disable donation book
+    /EeeBook/EeeBookDisableEnrollServlet
+    ?serial=[smartcardSerial]
+    &eeeBookSN=
+    &random=
+
+    /EeeBook/EeeBookEnrollServlet
+    ?serial=[smartcardSerial]
+    &eeeBookSN=
+    &random=
