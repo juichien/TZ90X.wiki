@@ -7,6 +7,11 @@
     &birthDay=
 ## Response
 # Registration by e-mail
+    /EeeBook/EmailVerificationServlet
+    ?MyAction=Register
+    &email=
+    &eeeBookSN=
+    &password=
 ## Response
 # Generic verification
     /EeeBook/VerificationServlet
