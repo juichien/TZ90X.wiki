@@ -1,4 +1,10 @@
 ## Parameters
+* [ldapId]
+* [deviceSerial]
+* [fwVer]
+* [smartCardResponse]
+* [blowfishResult]
+
 # Registration by ldap
     /EeeBook/VerificationServlet
     ?MyAction=Register
