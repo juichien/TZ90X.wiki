@@ -4,6 +4,7 @@
 * [fwVer]
 * [smartCardResponse]
 * [blowfishResult]
+* [guidOfAttachment]
 
 # Registration by ldap
     /EeeBook/VerificationServlet
@@ -76,7 +77,7 @@
     &encryptStr=
     &MyAction=DownloadFile
     &ldap=
-## download complete
+## Download complete
     /EeeBook/DownloadServlet
     ?rfidsn=[rfidUid]
     &encryptStr=
