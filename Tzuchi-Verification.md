@@ -1,3 +1,4 @@
+## Parameters
 # Registration by ldap
     /EeeBook/VerificationServlet
     ?MyAction=Register
@@ -25,7 +26,7 @@
     &eeeBookSN=
     &fwVer=
 
-# smartcard/nfc verification
+# Smartcard/nfc verification
 
     /EeeBook/AuthServlet
     ?MyAction=GetRandomNumber
@@ -56,8 +57,8 @@
     ?MyAction=VerifyChallenge
     &encryptStr=[blowfishResult]
 
-# donation book related
-## download
+# Donation book related
+## Download
     /EeeBook/DownloadServlet
     ?rfidsn=[rfidUid]
     &encryptStr=
@@ -79,12 +80,12 @@
     ?sn=[smartcardSerial]
     &encryptStr=
     &MyAction=DownloadComplete
-## upload
+## Upload
     /EeeBook/UploadServlet
     field: "sn", [smartcardSerial]
     field: "random"
     [fileToUpload as octet-stream]
-## enable/disable donation book
+## Enable/disable donation book
     /EeeBook/EeeBookDisableEnrollServlet
     ?serial=[smartcardSerial]
     &eeeBookSN=
@@ -94,3 +95,27 @@
     ?serial=[smartcardSerial]
     &eeeBookSN=
     &random=
+## Misc
+    /EeeBook/ImmediateServlet
+    /EeeBook/FontServlet?MyAction=lastModify
+    /EeeBook/FontServlet?MyAction=fontsFile
+
+# Tzuchi Feeds
+    /EeeBook/ForumServlet?MyAction=forum_list
+    /EeeBook/ForumServlet?MyAction=all_forum
+    /EeeBook/ForumServlet?MyAction=one_attachment&attachmentId=[guidOfAttachment]
+    /EeeBook/ForumServlet?MyAction=add_message
+# Bookstore
+    /EeeBook/BookServlet?MyAction=root_shelf&Submit=Get+Books
+    /EeeBook/BookServlet?MyAction=my_bookcase&Submit=Get+Books
+    /EeeBook/BookServlet?MyAction=shared_books&Submit=Get+Shared+Books
+    /EeeBook/BookServlet?MyAction=personal_books&Submit=Get+Personal+Books
+    /EeeBook/BookServlet?MyAction=books_list
+    /EeeBook/BookServlet?MyAction=new_portal    
+# Calendar
+    /EeeBook/CalendarServlet?MyAction=all_unity
+    /EeeBook/CalendarServlet?MyAction=all_ueunity
+# Firmware Upgrade
+    /InstallerServlet?MyAction=get_firmware_xml_tz902
+    /InstallerServlet?MyAction=get_firmware_client_count
+    /InstallerServlet?MyAction=get_firmware_patch&Patch=
