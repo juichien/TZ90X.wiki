@@ -60,10 +60,6 @@
     ?MyAction=VerifyChallenge
     &encryptStr=[blowfishResult]
 
-    /EeeBook/VerificationServlet
-    ?MyAction=VerifyChallenge
-    &encryptStr=[blowfishResult]
-
 # Donation book related
 ## Download
     /EeeBook/DownloadServlet
