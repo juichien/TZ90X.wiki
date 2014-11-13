@@ -1,6 +1,7 @@
 ## Questions
 1. 3-3 用 random 但 4-3 用 encryptStr 的目的是？
 2. 3-1 的 serial 到底是？
+
 ## Parameters
 * [ldapId]
 * [deviceSerial]
