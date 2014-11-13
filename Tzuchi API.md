@@ -21,7 +21,10 @@
     &eeeBookSN=
     &password=
 ## 1-3 Response
-    <?xml version='1.0' encoding='UTF-8' ?><result><key>148ee69b92400010</key><name>å³çå</name><faultString></faultString></result>
+    <?xml version='1.0' encoding='UTF-8' ?><result>
+    <key>148ee69b92400010</key>
+    <name>某某人</name>
+    <faultString></faultString></result>
 # 2 Generic verification
 ## 2-1 Session init by ldap
     /EeeBook/VerificationServlet
@@ -30,6 +33,7 @@
     &eeeBookSN=
     &fwVer=
 ## 2-2 Session init by e-mail
+Q: 不需要 e-mail???
     /EeeBook/EmailVerificationServlet
     ?MyAction=GetRandomNumber
     &eeeBookSN=
