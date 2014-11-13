@@ -14,14 +14,15 @@
     &birthMonth=
     &birthDay=
 ## Response
-# Registration by e-mail
+# 2 Registration by e-mail
     /EeeBook/EmailVerificationServlet
     ?MyAction=Register
     &email=
     &eeeBookSN=
     &password=
 ## Response
-# Generic verification
+# 3 Generic verification
+## 3-1 Session Init
     /EeeBook/VerificationServlet
     ?MyAction=GetRandomNumber
     &ldapId=
@@ -32,62 +33,69 @@
     ?MyAction=GetRandomNumber
     &eeeBookSN=
     &fwVer=
+## 3-2 Response
+    /EeeBook/EmailVerificationServlet
+    ?MyAction=VerifyChallenge
+    &encryptStr=[blowfishResult]
 
-# Smartcard/nfc verification
-
+    /EeeBook/VerificationServlet
+    ?MyAction=VerifyChallenge
+    &encryptStr=[blowfishResult]
+# 4 Smartcard verification (for donation book)
+## 4-1 Session Init
     /EeeBook/AuthServlet
     ?MyAction=GetRandomNumber
     &serial=[smartCardSerial]
     &fwVer=
+## 4-2 Response
+    /EeeBook/AuthServlet
+    ?MyAction=VerifyChallenge&
+    challengeResponse=[smartCardResponse]
+## 4-3 Download
+    /EeeBook/DownloadServlet
+    ?sn=[smartcardSerial]
+    &encryptStr=
+    &MyAction=DownloadFile
+    &ldap=
+## 4-4 Download complete
+    /EeeBook/DownloadServlet
+    ?sn=[smartcardSerial]
+    &encryptStr=
+    &MyAction=DownloadComplete
+## 4-5 Upload
+    /EeeBook/UploadServlet
+    field: "sn", [smartcardSerial]
+    field: "random"
+    [fileToUpload as octet-stream]
+## 4-6 Donation rights
 
+# 5 NFC verification (for donation book)
+## 5-1 Session Init
     /EeeBook/VerificationServlet
     ?MyAction=GetRandomNumber
     &ldapId=
     &eeeBookSN=[deviceSerial]
     &fwVer=
 
-## Response & 2nd requests
-
-    /EeeBook/AuthServlet
-    ?MyAction=VerifyChallenge&
-    challengeResponse=[smartCardResponse]
-
+## 5-2 Response
     /EeeBook/VerificationServlet
     ?MyAction=VerifyChallenge&
     encryptStr=[blowfishResult]
-
-    /EeeBook/EmailVerificationServlet
-    ?MyAction=VerifyChallenge
-    &encryptStr=[blowfishResult]
-
-# Donation book related
-## Download
+## 5-3 Download
     /EeeBook/DownloadServlet
     ?rfidsn=[rfidUid]
     &encryptStr=
     &MyAction=DownloadFile
     &ldap=
-
-    /EeeBook/DownloadServlet
-    ?sn=[smartcardSerial]
-    &encryptStr=
-    &MyAction=DownloadFile
-    &ldap=
-## Download complete
+## 5-4 Download complete
     /EeeBook/DownloadServlet
     ?rfidsn=[rfidUid]
     &encryptStr=
     &MyAction=DownloadComplete
+## 5-5 Upload
+## 5-6 Donation rights
 
-    /EeeBook/DownloadServlet
-    ?sn=[smartcardSerial]
-    &encryptStr=
-    &MyAction=DownloadComplete
-## Upload
-    /EeeBook/UploadServlet
-    field: "sn", [smartcardSerial]
-    field: "random"
-    [fileToUpload as octet-stream]
+
 ## Enable/disable donation book
     /EeeBook/EeeBookDisableEnrollServlet
     ?serial=[smartcardSerial]
