@@ -6,7 +6,7 @@
 * [blowfishResult]
 * [guidOfAttachment]
 
-# Registration by ldap
+# 1 Registration by ldap
     /EeeBook/VerificationServlet
     ?MyAction=Register
     &ldapId=
