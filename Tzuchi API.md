@@ -33,12 +33,14 @@
     &eeeBookSN=
     &fwVer=
 ## 2-2 Session init by e-mail
-Q: 不需要 e-mail???
     /EeeBook/EmailVerificationServlet
     ?MyAction=GetRandomNumber
     &eeeBookSN=
     &fwVer=
 ## 2-3 Response (get challenge)
+    <?xml version='1.0' encoding='UTF-8' ?><result>
+    <data>58c895411c153df4ab74046c5b39dbac</data>
+    </result>
 ## 2-4 Verify challenge by ldap
     /EeeBook/VerificationServlet
     ?MyAction=VerifyChallenge
@@ -47,6 +49,9 @@ Q: 不需要 e-mail???
     /EeeBook/EmailVerificationServlet
     ?MyAction=VerifyChallenge
     &encryptStr=[blowfishResult]
+## 2-6 Result
+    <?xml version='1.0' encoding='UTF-8' ?>
+    <result><data>true</data></result>
 # 3 Smartcard verification (for donation book)
 ## 3-1 Session Init
     /EeeBook/AuthServlet
@@ -60,7 +65,7 @@ Q: 不需要 e-mail???
 ## 3-3 Download
     /EeeBook/DownloadServlet
     ?sn=[smartcardSerial]
-    &encryptStr=
+    &random=
     &MyAction=DownloadFile
     &ldap=
 ## 3-4 Download complete
