@@ -1,3 +1,6 @@
+## Questions
+1. 3-3 用 random 但 4-3 用 encryptStr 的目的是？
+2. 3-1 的 serial 到底是？
 ## Parameters
 * [ldapId]
 * [deviceSerial]
@@ -71,7 +74,7 @@
 ## 3-4 Download complete
     /EeeBook/DownloadServlet
     ?sn=[smartcardSerial]
-    &encryptStr=
+    &random=
     &MyAction=DownloadComplete
 ## 3-5 Upload
     /EeeBook/UploadServlet
@@ -79,6 +82,10 @@
     field: "random"
     [fileToUpload as octet-stream]
 ## 3-6 Donation rights
+    /EeeBook/EeeBook[Disable]EnrollServlet
+    ?sn=[smartcardSerial]
+    &eeeBookSN=
+    &random=
 
 # 4 NFC verification (for donation book)
 ## 4-1 Session Init
@@ -105,37 +112,32 @@
     &MyAction=DownloadComplete
 ## 4-5 Upload
 ## 4-6 Donation rights
-# 5 Enable/disable donation book
-    /EeeBook/EeeBookDisableEnrollServlet
-    ?serial=[smartcardSerial]
+    /EeeBook/EeeBook[Disable]EnrollServlet
+    ?rfidsn=[rfidUid]
     &eeeBookSN=
-    &random=
+    &encryptStr=
 
-    /EeeBook/EeeBookEnrollServlet
-    ?serial=[smartcardSerial]
-    &eeeBookSN=
-    &random=
-# 6 Misc
+# 5 Misc
     /EeeBook/ImmediateServlet
     /EeeBook/FontServlet?MyAction=lastModify
     /EeeBook/FontServlet?MyAction=fontsFile
 
-# 7 Tzuchi Feeds
+# 6 Tzuchi Feeds
     /EeeBook/ForumServlet?MyAction=forum_list
     /EeeBook/ForumServlet?MyAction=all_forum
     /EeeBook/ForumServlet?MyAction=one_attachment&attachmentId=[guidOfAttachment]
     /EeeBook/ForumServlet?MyAction=add_message
-# 8 Bookstore
+# 7 Bookstore
     /EeeBook/BookServlet?MyAction=root_shelf&Submit=Get+Books
     /EeeBook/BookServlet?MyAction=my_bookcase&Submit=Get+Books
     /EeeBook/BookServlet?MyAction=shared_books&Submit=Get+Shared+Books
     /EeeBook/BookServlet?MyAction=personal_books&Submit=Get+Personal+Books
     /EeeBook/BookServlet?MyAction=books_list
     /EeeBook/BookServlet?MyAction=new_portal    
-# 9 Calendar
+# 8 Calendar
     /EeeBook/CalendarServlet?MyAction=all_unity
     /EeeBook/CalendarServlet?MyAction=all_ueunity
-# 10 Firmware Upgrade
+# 9 Firmware Upgrade
     /InstallerServlet?MyAction=get_firmware_xml_tz902
     /InstallerServlet?MyAction=get_firmware_client_count
     /InstallerServlet?MyAction=get_firmware_patch&Patch=
