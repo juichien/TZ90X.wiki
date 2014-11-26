@@ -1,2 +1,2 @@
-# System power states
+# TZ-902 system power states
 ![](http://i.imgur.com/hsoWmge.png)
