@@ -51,9 +51,9 @@ To check whether file is damaged or not. "checksum.md5" file is generated when p
 
 
 # App Panel
-1. Create desktop file 
+1. Create a Desktop File 
   1. Naming rule
-    * Base name: should be the application binary file name
+    * Base name: MUST be the same as the application binary file name
     * Suffix name: .desktop
     * Example: for application binary 'TzuchiDonationBook2', the desktop file name is 'TzuchiDonationBook2.desktop'
   1. File content:
@@ -63,22 +63,14 @@ To check whether file is damaged or not. "checksum.md5" file is generated when p
           GenericName[zh_CN]=新劝募本
           GenericName[zh_TW]=新勸募本
           Exec=LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$PWD/tts $PWD/TzuchiDonationBook/TzuchiDonationBook2
-    
-  1. Save the file in 'src/apps' folder
-  1. Modify 'src/CMakeList.txt' and append this desktop file in this files list of "INSTALL" command. The desktop file will install in the '/usr/local/asus/bin/eeebook/res/application' folder.
+          Icon=icon_p_05_donation.png
 
-1. Add launch button in application panel
-  1. Launch button icon file
-    * Path: src/eeebook/res/home (Install path '/usr/local/asus/bin/eeebook/res/home')
-    * Size: 100 x 100
-    * Transparent background PNG image
-  1. Modify src/eeebook/home/applicationtable.cpp
-    * Append application binary name in 'slPNames' variables, the icon file name in 'slIcons' and display name in 'slLabels'.
-    * The append order is the display order in application panel.
-  1. Modify language translation files
-    * Section: <name>ApplicationTable</name>
-    * Tranditional Chinese: src/eeebook/res/home/homepage_zh_TW.ts
-    * Simple Chinese: src/eeebook/res/home/homepage_zh_CN.ts
-    * English: src/eeebook/res/home/homepage_en_US.ts
+  1. Save the file in 'src/apps' folder
+  1. Modify 'src/CMakeList.txt' and append this desktop file in this files list of "INSTALL" command. The desktop file will be installed into the '/usr/local/asus/bin/eeebook/res/application' folder.
+  1. The Icon file save in 'src/eeebook/res/application' folder. This image will be the icon of the button display in the Homepage Application panel.
+
+1. Edit the Application Panel List
+  1. Add application binary file name in the 'res/home/application/application.menu' file.
+  2. The display order in the application panel follows the order in the 'application.menu' file.
 
    
