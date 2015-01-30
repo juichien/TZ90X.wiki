@@ -67,10 +67,10 @@ To check whether file is damaged or not. "checksum.md5" file is generated when p
 
   1. Save the file in 'src/apps' folder
   1. Modify 'src/CMakeList.txt' and append this desktop file in this files list of "INSTALL" command. The desktop file will be installed into the '/usr/local/asus/bin/eeebook/res/application' folder.
-  1. The Icon file save in 'src/eeebook/res/application' folder. This image will be the icon of the button display in the Homepage Application panel.
+  1. Save the Icon file in 'src/eeebook/res/application' folder. This image will be the icon of the button display in the Homepage Application panel.
 
 1. Edit the Application Panel List
-  1. Add application binary file name in the 'res/home/application/application.menu' file.
+  1. Add application binary file name into the 'res/home/application/application.menu' file.
   2. The display order in the application panel follows the order in the 'application.menu' file.
 
    
