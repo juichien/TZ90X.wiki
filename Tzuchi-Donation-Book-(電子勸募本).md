@@ -31,9 +31,14 @@ tdb.cpp為所有資料存取的程式碼，存在檔案中的資料可分為：
 * TdbDiff (???)
 * TdbFamilyPhone 每一戶的電話，因一戶可有多筆資料，故TdbFmailyPhone以multimap方式儲存
 
-簡言之，勸募本就是以上這些資料的各種 model/view 組合與管理。
+簡言之，勸募本就是以上這些資料的各種 model/view 的組合，包含統計、搜尋、修改等功能。
 
 ## Monthly Routine
 勸募本每個月要做一個下載上傳的動作。上傳指的是把本月輸入的資料上傳到server，上傳後資料就不可再更改(Tdb會有一個upload status flag)。等到勸募人員對完帳後，下個月要勸募前要先下載一次。這個下載的動作會清掉目前所有的資料，並以下載的資料為主（包括所有捐款記錄以及會員資料）。
 
 下載的檔案是一個簡單的文字檔，以,分隔欄位，tdb.cpp將之匯入後，會根據其中的header line切成不同的.db檔。每個.db檔都用blowfish加密。
+
+## Download/Upload
+勸募本再下載與上傳時都需經過晶片卡(900/901)或NFC卡的驗證(902)。晶片卡中有一個加密程式，server端給一個challenge，程式會把這個challenge送進晶片卡加密，得到一個response。再把這個response送回server端，server端有一個對應的解密程式，response解密後如果等於challenge，就判斷使用者使用的是正確的慈濟晶片卡。在902因NFC卡沒有這功能，故用一個blowfish加密來取代晶片上的applet。
+
+詳細範例可參考 TzuchiVerificationTest。
