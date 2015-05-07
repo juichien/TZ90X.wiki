@@ -19,3 +19,16 @@
 ### Address Verifier
 在顯示會員資料時，地址是被隱藏的。必須輸入原先設定的地址密碼後，才會顯示。
 main form中有設定地址密碼的功能，設定密碼必須連上慈濟伺服器，驗證則不需要。
+
+## TdbBook
+tdb.cpp為所有資料存取的程式碼，存在檔案中的資料可分為：
+* TdbBook 委員資料
+* TdbFamily 戶資料（又稱"頁"，因在紙本勸募本每頁為一戶）
+* TdbMember 會員資料：每一戶下會有若干會員
+* TdbDonation 長期捐款資料
+** 慈濟捐款分為長期、隨喜和專案三種，長期是固定期間收，隨喜則不固定，專案則是特定用途（多半是災難）
+* TdbOneDonation 隨喜捐款資料
+* TdbModify 異動資料，每一個資料變更的動作，都要產生一筆異動資料記錄，供勸募人員比對
+* TdbDiff (???)
+* TdbFamilyPhone 每一戶的電話，因一戶可有多筆資料，故TdbFmailyPhone以multimap方式儲存
+
